@@ -1,0 +1,46 @@
+# 三智能体自主代码调试工具 - 配置文件
+# =========================================
+
+# LLM 提供商配置
+llm:
+  default_provider: deepseek      # openai | deepseek | anthropic
+  default_model: deepseek-chat   # 默认模型
+  providers:
+    openai:
+      env_key: OPENAI_API_KEY
+      models:
+        - gpt-4o
+        - gpt-4o-mini
+        - gpt-4-turbo
+    deepseek:
+      base_url: https://api.deepseek.com
+      env_key: DEEPSEEK_API_KEY
+      models:
+        - deepseek-chat
+        - deepseek-v4-pro
+    anthropic:
+      env_key: ANTHROPIC_API_KEY
+      models:
+        - claude-sonnet-4-6
+        - claude-opus-4-8
+
+# 图参数
+graph:
+  max_iterations: 3           # 最大迭代次数
+  confidence_threshold: 0.7   # 审核通过的最小信心评分
+  default_language: python    # 默认编程语言
+
+# 代理温度设置
+agents:
+  parser:
+    temperature: 0.3
+  fixer:
+    temperature: 0.3
+  reviewer:
+    temperature: 0.0
+
+# Streamlit 配置
+streamlit:
+  page_title: "智能代码调试工具"
+  page_icon: "🐛"
+  layout: "wide"
